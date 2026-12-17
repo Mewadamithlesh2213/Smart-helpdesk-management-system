@@ -1,0 +1,398 @@
+.user-management-page {
+    color: #1e293b;
+}
+
+/* Statistics Cards */
+
+.user-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.user-stat-card small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.user-stat-card h3 {
+    font-weight: 700;
+    color: #0f172a;
+    margin: 5px 0 0;
+}
+
+.user-stat-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.user-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.user-stat-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.user-stat-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.user-stat-icon.red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Main Panel */
+
+.user-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.user-panel h5 {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.user-panel .form-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-panel .form-control,
+.user-panel .form-select {
+    min-height: 43px;
+    border-color: #dbe2ea;
+    font-size: 14px;
+}
+
+/* User Table */
+
+.user-table {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.user-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 16px 12px;
+    white-space: nowrap;
+}
+
+.user-table tbody td {
+    padding: 18px 12px;
+    border-color: #eef2f7;
+}
+
+.user-table tbody tr:hover td {
+    background: #f8fafc;
+}
+
+.user-profile-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile-cell strong {
+    display: block;
+    color: #334155;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.user-email {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Role Badges */
+
+.user-role-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.role-admin {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.role-supportagent {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.role-user {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Status Badges */
+
+.user-status-badge {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-status-badge.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.user-status-badge.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.user-status-badge.unknown {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Pagination */
+
+.user-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 24px;
+}
+
+/* Empty State */
+
+.user-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #64748b;
+}
+
+.user-empty > i {
+    font-size: 50px;
+    color: #94a3b8;
+}
+
+.user-empty h5 {
+    margin-top: 18px;
+}
+
+.user-empty p {
+    font-size: 14px;
+}
+
+/* Custom Modal */
+
+.user-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.user-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: userModalIn 0.2s ease;
+}
+
+@keyframes userModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.user-modal-header h5 {
+    margin: 0;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.user-modal-body {
+    padding: 24px;
+}
+
+.user-modal-info {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.user-modal-info strong {
+    display: block;
+    color: #334155;
+}
+
+.user-modal-info small {
+    display: block;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.user-modal .form-select {
+    min-height: 44px;
+}
+
+.user-confirm-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+}
+
+.activate-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.deactivate-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Support Agent Cards */
+
+.agent-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 28px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.agent-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.agent-avatar {
+    width: 76px;
+    height: 76px;
+    background: #ede9fe;
+    color: #7c3aed;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 auto 18px;
+}
+
+.agent-card h5 {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.agent-card p {
+    overflow-wrap: anywhere;
+}
+
+.agent-card hr {
+    border-color: #cbd5e1;
+    margin: 22px 0;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .user-panel {
+        padding: 16px;
+    }
+
+    .user-stat-card {
+        padding: 16px;
+    }
+
+    .user-pagination {
+        justify-content: center;
+    }
+
+    .user-modal-body {
+        padding: 18px;
+    }
+
+    .user-modal-header {
+        padding: 18px;
+    }
+}

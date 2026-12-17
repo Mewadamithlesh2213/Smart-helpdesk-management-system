@@ -1,0 +1,141 @@
+/* Ticket Action Panel */
+
+.ticket-action-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Action Heading */
+
+.ticket-action-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.ticket-action-heading h5 {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ticket-action-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Action Icons */
+
+.ticket-action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.assignment-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.status-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+/* Current Assignment */
+
+.current-assignment {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.current-assignment small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.current-assignment strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Form Controls */
+
+.ticket-action-panel .form-label {
+    font-size: 14px;
+    color: #334155;
+}
+
+.ticket-action-panel .form-select {
+    min-height: 44px;
+    border-color: #dbe2ea;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.ticket-action-panel .form-select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.ticket-action-panel .btn {
+    min-height: 43px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Assignment Badges */
+
+.assignment-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.assignment-badge.assigned {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.assignment-badge.unassigned {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Responsive Design */
+
+@media (max-width: 576px) {
+
+    .ticket-action-panel {
+        padding: 16px;
+    }
+
+    .ticket-action-heading h5 {
+        font-size: 16px;
+    }
+
+    .ticket-action-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+}

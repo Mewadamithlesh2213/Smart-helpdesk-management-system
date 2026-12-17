@@ -1,0 +1,43 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+
+# .NET
+bin/
+obj/
+publish/
+TestResults/
+
+# React
+node_modules/
+dist/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Certificates
+*.pfx
+*.pem
+*.key
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

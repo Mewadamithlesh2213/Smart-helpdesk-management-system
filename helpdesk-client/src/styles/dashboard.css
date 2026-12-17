@@ -1,0 +1,374 @@
+:root {
+    --sidebar-width: 260px;
+    --sidebar-bg: #0f172a;
+    --primary-color: #2563eb;
+    --dashboard-bg: #f1f5f9;
+}
+
+/* Main Layout */
+
+.helpdesk-layout {
+    min-height: 100vh;
+    background: var(--dashboard-bg);
+    color: #1e293b;
+}
+
+.helpdesk-main {
+    min-height: 100vh;
+    margin-left: 0;
+    transition: margin-left 0.25s ease;
+}
+
+.helpdesk-main.sidebar-expanded {
+    margin-left: var(--sidebar-width);
+}
+
+.helpdesk-content {
+    padding: 30px;
+}
+
+/* Sidebar */
+
+.helpdesk-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+}
+
+.helpdesk-sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 20px;
+    border-bottom: 1px solid #263449;
+}
+
+.sidebar-brand i {
+    font-size: 32px;
+    color: #60a5fa;
+}
+
+.sidebar-brand h5 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sidebar-brand small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding: 24px 14px;
+    overflow-y: auto;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: #94a3b8;
+    padding-left: 12px;
+    margin-bottom: 16px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sidebar-link i {
+    font-size: 19px;
+}
+
+.sidebar-link:hover {
+    background: #1e293b;
+    color: white;
+}
+
+.sidebar-link.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.sidebar-footer {
+    padding: 18px 14px;
+    border-top: 1px solid #263449;
+}
+
+.logout-link {
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.logout-link:hover {
+    background: #7f1d1d;
+}
+
+/* Navbar */
+
+.helpdesk-navbar {
+    min-height: 76px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.menu-toggle {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.navbar-title {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.profile-info h6 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-info small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Dashboard Heading */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.dashboard-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 7px;
+}
+
+.dashboard-heading p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/* Statistics Cards */
+
+.stat-card {
+    height: 100%;
+    min-height: 145px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-icon {
+    min-width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.stat-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.stat-orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.stat-purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.stat-green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.stat-details p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.stat-details h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    color: #0f172a;
+}
+
+/* Dashboard Panels */
+
+.dashboard-panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-panel h5 {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.quick-action i {
+    color: #2563eb;
+    font-size: 18px;
+}
+
+.quick-action:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* Responsive Design */
+
+@media (max-width: 991px) {
+
+    .helpdesk-main.sidebar-expanded {
+        margin-left: 0;
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1040;
+    }
+
+    .helpdesk-content {
+        padding: 20px;
+    }
+
+    .helpdesk-navbar {
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .navbar-title {
+        display: none;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 23px;
+    }
+
+    .helpdesk-content {
+        padding: 15px;
+    }
+
+    .dashboard-panel {
+        padding: 18px;
+    }
+
+    .stat-card {
+        min-height: 115px;
+    }
+}

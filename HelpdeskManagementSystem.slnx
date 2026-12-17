@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Helpdesk.API/Helpdesk.API.csproj" />
+  <Project Path="Helpdesk.BLL/Helpdesk.BLL.csproj" />
+  <Project Path="Helpdesk.DAL/Helpdesk.DAL.csproj" />
+</Solution>
