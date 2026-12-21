@@ -1,0 +1,96 @@
+name: helpdesk
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: helpdesk-sql
+    hostname: helpdesk-sql
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?SQL password required}"
+
+    ports:
+      - "127.0.0.1:14330:1433"
+
+    volumes:
+      - helpdesk-sql-data:/var/opt/mssql
+
+    networks:
+      - helpdesk-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+    restart: unless-stopped
+
+  backend:
+    image: helpdesk-api:v1
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: helpdesk-api
+    hostname: helpdesk-api
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DOTNET_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "${DB_CONNECTION_STRING:?Database connection required}"
+      JwtSettings__Key: "${JWT_KEY:?JWT key required}"
+      AdminSeed__Email: "${ADMIN_EMAIL:?Admin email required}"
+      AdminSeed__Password: "${ADMIN_PASSWORD:?Admin password required}"
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    networks:
+      - helpdesk-network
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  frontend:
+    image: helpdesk-client:v1
+
+    build:
+      context: ./helpdesk-client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+
+    container_name: helpdesk-client
+    hostname: helpdesk-client
+
+    ports:
+      - "127.0.0.1:3000:80"
+
+    networks:
+      - helpdesk-network
+
+    depends_on:
+      backend:
+        condition: service_started
+
+    restart: unless-stopped
+
+networks:
+  helpdesk-network:
+    external: true
+
+volumes:
+  helpdesk-sql-data:
+    external: true

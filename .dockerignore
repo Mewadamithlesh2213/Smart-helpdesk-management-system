@@ -1,0 +1,31 @@
+# .NET build files
+**/bin/
+**/obj/
+
+# Visual Studio files
+.vs/
+**/*.user
+**/*.suo
+
+# Git files
+.git/
+.gitignore
+
+# Frontend generated files
+**/node_modules/
+**/dist/
+
+# Environment and local secrets
+**/.env
+**/.env.*
+**/secrets.json
+**/appsettings.Development.json
+**/*.pfx
+
+# Logs and temporary files
+**/*.log
+**/TestResults/
+**/temp/
+
+# Documentation
+**/README.md
